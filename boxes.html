@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Boxes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .box {
+      background: #fff;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .box.active {
+      border-color: #4caf50;
+    }
+
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .box-title {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .box-price {
+      color: #555;
+    }
+
+    .box-content {
+      margin-top: 16px;
+      display: none;
+    }
+
+    .box.active .box-content {
+      display: block;
+    }
+
+    .option-group {
+      margin-bottom: 12px;
+    }
+
+    .option-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .colors span {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+    }
+
+    .sizes button {
+      padding: 6px 12px;
+      margin-right: 8px;
+      border: 1px solid #ccc;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .sizes button:hover,
+    .colors span:hover {
+      border-color: #4caf50;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Box 1 -->
+    <div class="box" onclick="activateBox(this)">
+      <div class="box-header">
+        <span class="box-title">Top Box</span>
+        <span class="box-price">₹499</span>
+      </div>
+      <div class="box-content">
+        <div class="option-group">
+          <label>Colors</label>
+          <div class="colors">
+            <span style="background:red"></span>
+            <span style="background:blue"></span>
+            <span style="background:green"></span>
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Size</label>
+          <div class="sizes">
+            <button>S</button>
+            <button>M</button>
+            <button>L</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Box 2 -->
+    <div class="box" onclick="activateBox(this)">
+      <div class="box-header">
+        <span class="box-title">Middle Box</span>
+        <span class="box-price">₹699</span>
+      </div>
+      <div class="box-content">
+        <div class="option-group">
+          <label>Colors</label>
+          <div class="colors">
+            <span style="background:black"></span>
+            <span style="background:orange"></span>
+            <span style="background:purple"></span>
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Size</label>
+          <div class="sizes">
+            <button>S</button>
+            <button>M</button>
+            <button>L</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Box 3 -->
+    <div class="box" onclick="activateBox(this)">
+      <div class="box-header">
+        <span class="box-title">Bottom Box</span>
+        <span class="box-price">₹899</span>
+      </div>
+      <div class="box-content">
+        <div class="option-group">
+          <label>Colors</label>
+          <div class="colors">
+            <span style="background:yellow"></span>
+            <span style="background:brown"></span>
+            <span style="background:gray"></span>
+          </div>
+        </div>
+        <div class="option-group">
+          <label>Size</label>
+          <div class="sizes">
+            <button>S</button>
+            <button>M</button>
+            <button>L</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function activateBox(selectedBox) {
+      const boxes = document.querySelectorAll('.box');
+
+      boxes.forEach(box => {
+        box.classList.remove('active');
+      });
+
+      selectedBox.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
